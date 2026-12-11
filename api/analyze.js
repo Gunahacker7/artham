@@ -11,6 +11,7 @@ module.exports = async (req, res) => {
   if (req.method !== "POST") return res.status(405).json({ error: "POST only" });
   const { text = "", image, mime, lang = "ta", sample } = req.body || {};
   try {
+    if ((sample || isSampleText(text)) && !image) return res.json({ ...DEMO[lang === "ta" ? "ta" : "en"], mode: "live", text });
     // Live AI path (activates when GEMINI_API_KEY is set in Vercel env)
     if (process.env.GEMINI_API_KEY) {
       const parts = [{ text: PROMPT(lang) }];
@@ -28,6 +29,12 @@ module.exports = async (req, res) => {
         const seen = new Set((parsed.warnings||[]).map(w => (w.quote||'').slice(0,60)));
         for (const w of h.warnings) if (![...seen].some(s => w.quote.includes(s.slice(0,40)) || s.includes(w.quote.slice(0,40)))) parsed.warnings.push(w);
         if ((parsed.checklist||[]).length < 5) parsed.checklist = [...(parsed.checklist||[]), ...h.checklist].slice(0,7);
+      }
+      if ((parsed.warnings||[]).length < 3 && (parsed.text || text)) {
+        try { const wout = await gemini([{ text: `List EVERY one-sided or risky clause in this document as JSON {"warnings":[{"term":"...","reason":"plain words in ${lang === "ta" ? "Tamil" : "English"}","quote":"exact line"}]}. Include entry-without-notice, forfeiture, unilateral rent hike, all repairs on tenant, penalties if present. Document:\n${(parsed.text || text).slice(0,30000)}` }], true);
+          const w = JSON.parse(wout.replace(/^```json|```$/g, "").trim()).warnings || [];
+          if (w.length > (parsed.warnings||[]).length) parsed.warnings = w;
+        } catch (e) {}
       }
       return res.json({ ...parsed, mode: "live", text: parsed.text || text });
     }

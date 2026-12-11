@@ -8,6 +8,11 @@ module.exports = async (req, res) => {
     ? "ஆவணத்தில் இது சொல்லப்படவில்லை. (The document doesn't say.)"
     : "The document doesn't say.";
   try {
+    if (sample || isSampleText(text)) {
+      const q = question.toLowerCase();
+      const hit = CHAT.find(c => c.keys.some(k => q.includes(k.toLowerCase())));
+      if (hit) return res.json({ answer: hit[lang === "ta" ? "ta" : "en"], quote: hit.quote });
+    }
     if (process.env.GEMINI_API_KEY && text) {
       const out = await gemini([{ text:
         `Answer the question ONLY from the document below, in ${lang === "ta" ? "Tamil" : "English"}, in plain words.
