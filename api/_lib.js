@@ -53,8 +53,8 @@ function heuristic(text, lang) {
     facts: { deadlines, amounts, obligations, consequences },
     warnings,
     checklist: lang === "ta"
-      ? ["ஆபத்தான நிபந்தனைகளை பற்றி கேளுங்கள்", "தேதிகளை காலண்டரில் குறியுங்கள்", "கையெழுத்திட்ட நகலை உங்களிடம் வைத்திருங்கள்"]
-      : ["Ask about the risky terms", "Note the dates in your calendar", "Keep a signed copy with you"]
+      ? ["ஆபத்தான நிபந்தனைகளை பற்றி கேளுங்கள்", "தேதிகளை காலண்டரில் குறியுங்கள்", "கையெழுத்திட்ட நகலை உங்களிடம் வைத்திருங்கள்", "தொகைகளை எழுத்தில் உறுதி செய்யுங்கள்", "முன்கூட்டியே வெளியேறினால் என்ன என்று கேளுங்கள்"]
+      : ["Ask about the risky terms before signing", "Note every date in your calendar", "Keep a signed copy with you", "Confirm amounts and due dates in writing", "Ask what happens if you need to exit early"]
   };
 }
 
