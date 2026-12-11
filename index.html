@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artham அர்த்தம் — Official documents in plain words</title>
+<meta name="description" content="Upload a rental agreement, bank letter or government notice. Artham explains it in plain Tamil or English: summary, deadlines, amounts, risky terms and next steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600;800&family=Noto+Sans+Tamil:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="seal">அ</span><div><h1>Artham <span>அர்த்தம்</span></h1><p data-i="tagline">அதிகார ஆவணம், எளிய வார்த்தையில்</p></div></div>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="Language">
+      <button id="langTa" class="on">தமிழ்</button><button id="langEn">English</button>
+    </div>
+    <label class="simple"><input type="checkbox" id="simpleMode"> <span data-i="simple">எளிய முறை</span></label>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h2 data-i="hero">கையெழுத்து போடும் முன்,<br>என்ன எழுதியிருக்கிறது என்று தெரிந்து கொள்ளுங்கள்.</h2>
+    <p data-i="heroSub">வாடகை ஒப்பந்தம், வங்கி கடிதம், அரசு நோட்டீஸ் — பதிவேற்றுங்கள். சுருக்கம், தேதிகள், தொகைகள், ஆபத்தான நிபந்தனைகள், அடுத்த படிகள் எல்லாம் உங்கள் மொழியில்.</p>
+  </section>
+
+  <section class="card upload" id="uploadCard">
+    <div class="drop" id="drop">
+      <div class="dropIcon">📄</div>
+      <p><strong data-i="dropTitle">ஆவணத்தை இங்கே போடுங்கள்</strong></p>
+      <p class="muted" data-i="dropSub">PDF (2+ பக்கங்கள்) அல்லது அச்சிட்ட பக்கத்தின் புகைப்படம்</p>
+      <div class="row">
+        <label class="btn primary"><span data-i="choose">கோப்பை தேர்ந்தெடு</span><input type="file" id="file" accept=".pdf,image/*" hidden></label>
+        <button class="btn gold" id="trySample" data-i="sample">மாதிரி ஒப்பந்தத்தை முயற்சி செய்</button>
+        <a class="btn ghost" href="sample/rental-agreement-sample.pdf" download data-i="dlSample">மாதிரி PDF</a>
+      </div>
+      <p class="privacy" data-i="privacy">🔒 உங்கள் ஆவணம் சேமிக்கப்படாது. பகுப்பாய்வுக்கு மட்டும் பயன்படும்.</p>
+    </div>
+    <details class="paste"><summary data-i="pasteTitle">அல்லது உரையை ஒட்டுங்கள்</summary>
+      <textarea id="pasteText" rows="6" placeholder="Paste document text here…"></textarea>
+      <button class="btn primary" id="pasteGo" data-i="analyse">பகுப்பாய்வு செய்</button>
+    </details>
+    <p id="status" class="status" role="status"></p>
+  </section>
+
+  <section id="result" hidden>
+    <div class="card">
+      <div class="resultHead"><h3 id="docTitle"></h3><span id="modeBadge" class="badge"></span></div>
+      <p id="summary" class="summary"></p>
+      <div class="row">
+        <button class="btn gold" id="readAloud">🔊 <span data-i="listen">கேளுங்கள்</span></button>
+        <button class="btn ghost" id="stopRead" hidden>⏹</button>
+        <button class="btn ghost" id="icsBtn">📅 <span data-i="calendar">காலக்கெடுவை காலண்டரில் சேர்</span></button>
+        <button class="btn danger" id="deleteBtn">🗑 <span data-i="delete">என் தரவை அழி</span></button>
+      </div>
+    </div>
+
+    <div class="grid" id="facts"></div>
+
+    <div class="card warnCard">
+      <h3>⚠️ <span data-i="warnings">ஆபத்தான / ஒருதலைப்பட்ச நிபந்தனைகள்</span></h3>
+      <div id="warnings"></div>
+    </div>
+
+    <div class="card">
+      <h3>✅ <span data-i="checklist">அடுத்த படிகள்</span></h3>
+      <ul id="checklist" class="check"></ul>
+    </div>
+
+    <div class="card">
+      <h3>💬 <span data-i="ask">ஆவணத்தை பற்றி கேளுங்கள்</span></h3>
+      <p class="muted" data-i="askSub">பதில்கள் இந்த ஆவணத்திலிருந்து மட்டும். ஒவ்வொரு பதிலும் ஆவண வரியை மேற்கோள் காட்டும்.</p>
+      <div id="chatLog" class="chat"></div>
+      <div class="row chatRow">
+        <input id="chatInput" type="text" placeholder="e.g. What is the deposit? / முன்பணம் எவ்வளவு?">
+        <button class="btn primary" id="chatSend" data-i="send">கேள்</button>
+      </div>
+      <div class="row chips" id="chips"></div>
+    </div>
+  </section>
+
+  <section class="card note">
+    <p><strong data-i="noteTitle">குறிப்பு:</strong> <span data-i="note">இது சட்ட, நிதி அல்லது மருத்துவ ஆலோசனை அல்ல. பெரிய தொகை, வீடு, வேலை அல்லது உடல்நலம் சம்பந்தப்பட்ட முடிவுகளுக்கு வழக்கறிஞர் / நிபுணரை அணுகுங்கள். Artham ஆவணத்தில் உள்ளதை மட்டும் விளக்கும்; ஆவணத்தில் இல்லாததை அது சொல்லாது.</span></p>
+  </section>
+</main>
+<footer>Artham அர்த்தம் · Edvinci AI Hackathon 2026 · PS-03 · AI for local communities</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="sample.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

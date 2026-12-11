@@ -1,0 +1,38 @@
+:root{--paper:#faf3e3;--card:#fffaf0;--ink:#2b1a12;--maroon:#6d1420;--maroon2:#8c1d2f;--turmeric:#e39a12;--line:#e5d3ae;--muted:#7a6650;--warn:#fff1d6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Noto Sans Tamil",system-ui,sans-serif;line-height:1.65}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 22px;border-bottom:3px double var(--maroon);background:#fff8ea;position:sticky;top:0;z-index:5}
+.brand{display:flex;gap:14px;align-items:center}.seal{width:54px;height:54px;border-radius:50%;background:var(--maroon);color:#ffd97a;display:grid;place-items:center;font-size:30px;font-weight:800;border:3px solid var(--turmeric)}
+.brand h1{font-family:Fraunces,serif;margin:0;font-size:30px;color:var(--maroon)}.brand h1 span{font-family:"Noto Sans Tamil";font-size:24px}.brand p{margin:0;color:var(--muted);font-size:14px}
+.controls{display:flex;gap:14px;align-items:center}.seg{border:2px solid var(--maroon);border-radius:999px;overflow:hidden}.seg button{border:0;background:transparent;padding:8px 16px;font-weight:700;cursor:pointer;font-family:inherit}.seg button.on{background:var(--maroon);color:#fff}
+.simple{font-weight:600;cursor:pointer}
+main{max-width:920px;margin:0 auto;padding:26px 18px 40px}
+.hero h2{font-family:Fraunces,"Noto Sans Tamil",serif;font-size:clamp(28px,5vw,44px);line-height:1.25;color:var(--maroon);margin:10px 0}
+.hero p{font-size:18px;color:#4d3826}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:22px;margin:20px 0;box-shadow:0 4px 18px rgba(109,20,32,.07)}
+.drop{border:2.5px dashed var(--turmeric);border-radius:16px;padding:28px;text-align:center;background:#fffdf6}
+.drop.over{background:var(--warn)}.dropIcon{font-size:44px}.muted{color:var(--muted)}.privacy{font-size:14px;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.btn{border:2px solid var(--maroon);border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px;background:#fff;color:var(--maroon);text-decoration:none;display:inline-block}
+.btn.primary{background:var(--maroon);color:#fff}.btn.gold{background:var(--turmeric);border-color:var(--turmeric);color:#2b1a12}.btn.danger{border-color:#b3261e;color:#b3261e}
+.btn:hover{filter:brightness(1.07)}
+.paste{margin-top:16px}.paste textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;font-family:inherit;margin:10px 0}
+.status{text-align:center;font-weight:700;color:var(--maroon);min-height:24px}
+.resultHead{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+h3{font-family:Fraunces,"Noto Sans Tamil",serif;color:var(--maroon);font-size:23px;margin:4px 0 12px}
+.badge{background:var(--warn);border:1.5px solid var(--turmeric);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700}
+.summary{font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.fact{background:var(--card);border:1.5px solid var(--line);border-top:5px solid var(--turmeric);border-radius:14px;padding:16px}
+.fact h4{margin:0 0 8px;color:var(--maroon)}.fact ul{margin:0;padding-left:20px}
+.warnCard{border-color:var(--turmeric);background:#fff8e8}
+.warn{border-left:5px solid #b3261e;background:#fff;padding:14px 16px;border-radius:10px;margin:12px 0}
+.warn b{color:#b3261e}.quote{font-style:italic;color:var(--muted);border-left:3px solid var(--line);padding-left:12px;margin:8px 0}
+.check{list-style:none;padding:0}.check li{padding:9px 0;border-bottom:1px dashed var(--line)}
+.check label{cursor:pointer;display:flex;gap:10px}.check input{width:20px;height:20px;accent-color:var(--maroon)}
+.check li.done label{text-decoration:line-through;color:var(--muted)}
+.chat{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.msg{max-width:85%;padding:12px 16px;border-radius:16px}.msg.me{align-self:flex-end;background:var(--maroon);color:#fff}.msg.bot{align-self:flex-start;background:#fff;border:1.5px solid var(--line)}
+.chatRow{flex-wrap:nowrap}.chatRow input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:12px 18px;font-family:inherit;font-size:16px}
+.chips{justify-content:flex-start}.chip{border:1.5px solid var(--turmeric);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-family:inherit}
+.note{background:#fff8ea}footer{text-align:center;color:var(--muted);padding:22px}
+@media(max-width:560px){.chatRow{flex-wrap:wrap}.chatRow input{width:100%}}
