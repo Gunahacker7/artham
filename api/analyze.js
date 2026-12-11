@@ -2,7 +2,7 @@ const { gemini, isSampleText, heuristic } = require("./_lib");
 const { DEMO } = require("./_demo");
 
 const PROMPT = lang => `You explain official documents to a ${lang === "ta" ? "Tamil-speaking" : "English-speaking"} reader in Tamil Nadu, India, in plain words.
-Rules: use ONLY facts in the document. Never invent dates, amounts or terms. Quote exact lines for warnings.
+Rules: use ONLY facts in the document. Never invent dates, amounts or terms. Quote exact lines for warnings. Scan EVERY clause for one-sided or risky terms (entry without notice, forfeiture, unilateral hikes, all-repairs-on-tenant, penalties, automatic renewal, waiver, sole discretion) and list EACH one you find as a separate warning - do not stop at one. Checklist must have at least 5 concrete next steps. Facts lists must be complete: every date, amount, obligation and consequence in the document.
 Reply with ONLY valid JSON, no markdown, in ${lang === "ta" ? "Tamil" : "English"} (quotes stay in the document's language):
 {"title":"short title","summary":"plain-language summary 120-180 words","simple":"same summary in very short simple sentences","facts":{"deadlines":["..."],"amounts":["..."],"obligations":["..."],"consequences":["..."]},"warnings":[{"term":"risky term","reason":"why it is risky, plain words","quote":"exact line from document"}],"checklist":["next step the reader can tick off"]}
 Document:`;
@@ -17,8 +17,18 @@ module.exports = async (req, res) => {
       if (image) parts.push({ inlineData: { mimeType: mime || "image/jpeg", data: image } },
                              { text: "First read (OCR) this photographed document page, then analyse it. Also include the full extracted text as a \"text\" field in the JSON." });
       else parts.push({ text: text.slice(0, 30000) });
-      const out = await gemini(parts, true);
-      const parsed = JSON.parse(out.replace(/^```json|```$/g, "").trim());
+      let parsed = null;
+      for (let attempt = 0; attempt < 3 && !parsed; attempt++) {
+        try { const out = await gemini(parts, true);
+          parsed = JSON.parse(out.replace(/^```json|```$/g, "").trim()); } catch (e) { if (attempt === 2) throw e; }
+      }
+      // Top up warnings/checklist from extractive scan so nothing risky is missed
+      const docText = parsed.text || text;
+      if (docText) { const h = heuristic(docText, lang);
+        const seen = new Set((parsed.warnings||[]).map(w => (w.quote||'').slice(0,60)));
+        for (const w of h.warnings) if (![...seen].some(s => w.quote.includes(s.slice(0,40)) || s.includes(w.quote.slice(0,40)))) parsed.warnings.push(w);
+        if ((parsed.checklist||[]).length < 5) parsed.checklist = [...(parsed.checklist||[]), ...h.checklist].slice(0,7);
+      }
       return res.json({ ...parsed, mode: "live", text: parsed.text || text });
     }
     // Demo mode — sample document: full precomputed analysis
