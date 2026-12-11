@@ -30,8 +30,11 @@ module.exports = async (req, res) => {
         for (const w of h.warnings) if (![...seen].some(s => w.quote.includes(s.slice(0,40)) || s.includes(w.quote.slice(0,40)))) parsed.warnings.push(w);
         if ((parsed.checklist||[]).length < 5) parsed.checklist = [...(parsed.checklist||[]), ...h.checklist].slice(0,7);
       }
-      if ((parsed.warnings||[]).length < 3 && (parsed.text || text)) {
-        try { const wout = await gemini([{ text: `List EVERY one-sided or risky clause in this document as JSON {"warnings":[{"term":"...","reason":"plain words in ${lang === "ta" ? "Tamil" : "English"}","quote":"exact line"}]}. Include entry-without-notice, forfeiture, unilateral rent hike, all repairs on tenant, penalties if present. Document:\n${(parsed.text || text).slice(0,30000)}` }], true);
+      if ((parsed.warnings||[]).length < 3) {
+        try { const wparts = [{ text: `List EVERY one-sided or risky clause in this document as JSON {"warnings":[{"term":"...","reason":"plain words in ${lang === "ta" ? "Tamil" : "English"}","quote":"exact line"}]}. Include entry-without-notice, forfeiture, unilateral rent hike, all repairs on tenant, penalties if present.` }];
+          if (image && !(parsed.text || text)) wparts.push({ inlineData: { mimeType: mime || "image/jpeg", data: image } });
+          else wparts[0].text += ` Document:\n${(parsed.text || text).slice(0,30000)}`;
+          const wout = await gemini(wparts, true);
           const w = JSON.parse(wout.replace(/^```json|```$/g, "").trim()).warnings || [];
           if (w.length > (parsed.warnings||[]).length) parsed.warnings = w;
         } catch (e) {}
